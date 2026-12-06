@@ -19,7 +19,8 @@ ___INFO___
   ],
   "brand": {
     "id": "mbaersch",
-    "displayName": "mbaersch"
+    "displayName": "mbaersch",
+    "thumbnail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAAAAAAx25Mv15AAAABV/6ot4ZYA//8/v38x2JEAAABVqqoq1H9VqlV//38Af3+fY6BtAAAAEHRSTlMA/PxZWAMRAQSrnwMGAwICMxBNXgAAALdJREFUeNpjYKA5YEblOn7k5PmGIsJEyIThoYAFqyh3LQNDBVYZR0FBEewmuDAw7IELsv8xYGDQXYDihrNnzy6AK/jH9v79e4aCkRTUwzLBHHZg+HMAn4I/ewbekRUCDP8r8SnoIGDCh+ILDMwXf+JWMOH8BwbGf6MJZpAn2pkMDNPggpxfyxkYjqMqCEPW9YkhnUA5yVsNLyexK/hcMRoXaIARlZvGwMA2hbS6G80E9gKGnxNQRABZBSdcVLOdZQAAAABJRU5ErkJggg=="
   },
   "description": "Unofficial Heap tag: loads Heap (EU/US) with optional consent check and capture options, pushes ready event to dataLayer. Uses Heap API (identify, properties, pageview, track).",
   "containerContexts": [
