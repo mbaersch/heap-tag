@@ -11,6 +11,8 @@ An **unofficial** Google Tag Manager tag template for [Heap](https://www.heap.io
 
 This template is not affiliated with or supported by Heap.
 
+![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/heap-tag) ![License](https://img.shields.io/github/license/mbaersch/heap-tag)
+
 ## Setup
 
 1. Import `template.tpl` in GTM under *Templates → Tag Templates → New → ⋮ → Import*.
