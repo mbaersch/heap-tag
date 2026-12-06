@@ -1,5 +1,5 @@
 homepage: "https://github.com/mbaersch/heap-tag"
 documentation: "https://github.com/mbaersch/heap-tag#readme"
 versions:
-  - sha: ab9be67257cd10841e8575dc6fe8e054ec5d1f0f
+  - sha: c3297cf0ee837a6c86f34c7d5ad93dfbaf8dcac6
     changeNotes: Initial release.
