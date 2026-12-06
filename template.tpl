@@ -37,7 +37,7 @@ ___TEMPLATE_PARAMETERS___
     "checkboxText": "Initialize Heap (load script)",
     "simpleValueType": true,
     "defaultValue": false,
-    "help": "Fire once per page, as early as possible, e.g. on 'Initialization - All Pages'. Firing it again is safe: script is only loaded once."
+    "help": "Fire once per page, as early as possible, e.g. on \u0027Initialization - All Pages\u0027. Firing it again is safe: script is only loaded once."
   },
   {
     "type": "GROUP",
@@ -97,7 +97,7 @@ ___TEMPLATE_PARAMETERS___
             "radioItems": [
               {
                 "value": "none",
-                "displayValue": "None (consent is handled by triggers or GTM's built-in consent checks)"
+                "displayValue": "None (consent is handled by triggers or GTM\u0027s built-in consent checks)"
               },
               {
                 "value": "gcm",
@@ -164,7 +164,7 @@ ___TEMPLATE_PARAMETERS___
             "displayName": "Consent granted",
             "simpleValueType": true,
             "valueHint": "{{Heap Consent}}",
-            "help": "Treated as granted for true, 1, \"true\", \"granted\" or \"yes\". To react to a later consent decision, fire this tag again (e.g. on a CMP's consent event).",
+            "help": "Treated as granted for true, 1, \"true\", \"granted\" or \"yes\". To react to a later consent decision, fire this tag again (e.g. on a CMP\u0027s consent event).",
             "valueValidators": [
               {
                 "type": "NON_EMPTY"
@@ -184,7 +184,7 @@ ___TEMPLATE_PARAMETERS___
             "checkboxText": "Stop tracking when consent is revoked (heap.stopTracking)",
             "simpleValueType": true,
             "defaultValue": true,
-            "help": "Also deletes Heap's cookies and stored properties. If consent is granted again on same page, tracking resumes with next page load.",
+            "help": "Also deletes Heap\u0027s cookies and stored properties. If consent is granted again on same page, tracking resumes with next page load.",
             "enablingConditions": [
               {
                 "paramName": "consentMode",
@@ -215,7 +215,7 @@ ___TEMPLATE_PARAMETERS___
             "checkboxText": "No automatic pageviews on history changes",
             "simpleValueType": true,
             "defaultValue": false,
-            "help": "disablePageviewAutocapture: use action 'Track pageview' instead. Initial pageview is still captured."
+            "help": "disablePageviewAutocapture: use action \u0027Track pageview\u0027 instead. Initial pageview is still captured."
           },
           {
             "type": "CHECKBOX",
@@ -247,7 +247,7 @@ ___TEMPLATE_PARAMETERS___
             "checkboxText": "Disable session replay on this page",
             "simpleValueType": true,
             "defaultValue": false,
-            "help": "disableSessionReplay. Session replay is not part of Heap's Free and Growth plans."
+            "help": "disableSessionReplay. Session replay is not part of Heap\u0027s Free and Growth plans."
           }
         ]
       },
@@ -349,7 +349,7 @@ ___TEMPLATE_PARAMETERS___
             "checkboxText": "Heap trace logging in browser console",
             "simpleValueType": true,
             "defaultValue": false,
-            "help": "logLevel: 'trace'"
+            "help": "logLevel: \u0027trace\u0027"
           }
         ]
       },
@@ -365,7 +365,7 @@ ___TEMPLATE_PARAMETERS___
             "checkboxText": "Push event when Heap is ready",
             "simpleValueType": true,
             "defaultValue": false,
-            "help": "heap.onReady: pushes {event: <name>, heap_session_id}."
+            "help": "heap.onReady: pushes {event: \u003cname\u003e, heap_session_id}."
           },
           {
             "type": "TEXT",
@@ -517,7 +517,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Add account properties",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "heap.addAccountProperties: requires Heap's account features. Logged as error if your Heap SDK does not provide it."
+        "help": "heap.addAccountProperties: requires Heap\u0027s account features. Logged as error if your Heap SDK does not provide it."
       },
       {
         "type": "SIMPLE_TABLE",
@@ -2320,7 +2320,7 @@ ___WEB_PERMISSIONS___
 ___TESTS___
 
 scenarios:
-- name: Init configures window.heap and loads config script
+- name: Init configures heap and loads config script
   code: |-
     let finishLoad;
     mock('injectScript', function (url, onSuccess) {
@@ -2336,7 +2336,7 @@ scenarios:
     assertThat(getType(win.heap.init)).isEqualTo('function');
     finishLoad();
     assertApi('gtmOnSuccess').wasCalled();
-- name: Config script calls queued init after heap.js has loaded
+- name: Config script calls queued init after heap-js has loaded
   code: |-
     runCode(initData);
 
@@ -2621,4 +2621,6 @@ setup: |-
 
 ___NOTES___
 
-Source: https://github.com/mbaersch/heap-tag
+Created on 2.12.2026, 22:44:42
+
+
