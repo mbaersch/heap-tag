@@ -424,50 +424,53 @@ ___TEMPLATE_PARAMETERS___
         "help": "heap.identify / heap.resetIdentity"
       },
       {
-        "type": "RADIO",
-        "name": "identityAction",
-        "displayName": "Action",
-        "radioItems": [
+        "type": "GROUP",
+        "name": "grpIdentity",
+        "displayName": "",
+        "groupStyle": "NO_ZIPPY",
+        "subParams": [
           {
-            "value": "identify",
-            "displayValue": "Identify"
+            "type": "RADIO",
+            "name": "identityAction",
+            "displayName": "Action",
+            "radioItems": [
+              {
+                "value": "identify",
+                "displayValue": "Identify"
+              },
+              {
+                "value": "reset",
+                "displayValue": "Reset identity (logout)"
+              }
+            ],
+            "simpleValueType": true,
+            "defaultValue": "identify"
           },
           {
-            "value": "reset",
-            "displayValue": "Reset identity (logout)"
+            "type": "TEXT",
+            "name": "identity",
+            "displayName": "Identity",
+            "simpleValueType": true,
+            "valueHint": "{{User ID}}",
+            "help": "Unique ID, fewer than 255 characters.",
+            "valueValidators": [
+              {
+                "type": "NON_EMPTY"
+              }
+            ],
+            "enablingConditions": [
+              {
+                "paramName": "identityAction",
+                "paramValue": "identify",
+                "type": "EQUALS"
+              }
+            ]
           }
         ],
-        "simpleValueType": true,
-        "defaultValue": "identify",
         "enablingConditions": [
           {
             "paramName": "identityEnabled",
             "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "identity",
-        "displayName": "Identity",
-        "simpleValueType": true,
-        "valueHint": "{{User ID}}",
-        "help": "Unique ID, fewer than 255 characters.",
-        "valueValidators": [
-          {
-            "type": "NON_EMPTY"
-          }
-        ],
-        "enablingConditions": [
-          {
-            "paramName": "identityEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "identityAction",
-            "paramValue": "identify",
             "type": "EQUALS"
           }
         ]
@@ -561,89 +564,87 @@ ___TEMPLATE_PARAMETERS___
         "help": "Added to all following events of this user (stored in cookie or localStorage)."
       },
       {
-        "type": "RADIO",
-        "name": "eventPropertiesAction",
-        "displayName": "Action",
-        "radioItems": [
-          {
-            "value": "add",
-            "displayValue": "Add"
-          },
-          {
-            "value": "remove",
-            "displayValue": "Remove one"
-          },
-          {
-            "value": "clear",
-            "displayValue": "Clear all"
-          }
-        ],
-        "simpleValueType": true,
-        "defaultValue": "add",
-        "enablingConditions": [
-          {
-            "paramName": "eventPropertiesEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "SIMPLE_TABLE",
-        "name": "eventProperties",
+        "type": "GROUP",
+        "name": "grpEventProperties",
         "displayName": "",
-        "simpleTableColumns": [
+        "groupStyle": "NO_ZIPPY",
+        "subParams": [
           {
-            "defaultValue": "",
-            "displayName": "Key",
-            "name": "key",
-            "type": "TEXT",
-            "valueValidators": [
+            "type": "RADIO",
+            "name": "eventPropertiesAction",
+            "displayName": "Action",
+            "radioItems": [
               {
-                "type": "NON_EMPTY"
+                "value": "add",
+                "displayValue": "Add"
+              },
+              {
+                "value": "remove",
+                "displayValue": "Remove one"
+              },
+              {
+                "value": "clear",
+                "displayValue": "Clear all"
+              }
+            ],
+            "simpleValueType": true,
+            "defaultValue": "add"
+          },
+          {
+            "type": "SIMPLE_TABLE",
+            "name": "eventProperties",
+            "displayName": "",
+            "simpleTableColumns": [
+              {
+                "defaultValue": "",
+                "displayName": "Key",
+                "name": "key",
+                "type": "TEXT",
+                "valueValidators": [
+                  {
+                    "type": "NON_EMPTY"
+                  }
+                ]
+              },
+              {
+                "defaultValue": "",
+                "displayName": "Value",
+                "name": "value",
+                "type": "TEXT"
+              }
+            ],
+            "newRowButtonText": "Add property",
+            "enablingConditions": [
+              {
+                "paramName": "eventPropertiesAction",
+                "paramValue": "add",
+                "type": "EQUALS"
               }
             ]
           },
           {
-            "defaultValue": "",
-            "displayName": "Value",
-            "name": "value",
-            "type": "TEXT"
-          }
-        ],
-        "newRowButtonText": "Add property",
-        "enablingConditions": [
-          {
-            "paramName": "eventPropertiesEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "eventPropertiesAction",
-            "paramValue": "add",
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "eventPropertyName",
-        "displayName": "Property name",
-        "simpleValueType": true,
-        "valueValidators": [
-          {
-            "type": "NON_EMPTY"
+            "type": "TEXT",
+            "name": "eventPropertyName",
+            "displayName": "Property name",
+            "simpleValueType": true,
+            "valueValidators": [
+              {
+                "type": "NON_EMPTY"
+              }
+            ],
+            "enablingConditions": [
+              {
+                "paramName": "eventPropertiesAction",
+                "paramValue": "remove",
+                "type": "EQUALS"
+              }
+            ]
           }
         ],
         "enablingConditions": [
           {
             "paramName": "eventPropertiesEnabled",
             "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "eventPropertiesAction",
-            "paramValue": "remove",
             "type": "EQUALS"
           }
         ]
@@ -657,89 +658,87 @@ ___TEMPLATE_PARAMETERS___
         "help": "Added to events of current pageview."
       },
       {
-        "type": "RADIO",
-        "name": "pageviewPropertiesAction",
-        "displayName": "Action",
-        "radioItems": [
-          {
-            "value": "add",
-            "displayValue": "Add"
-          },
-          {
-            "value": "remove",
-            "displayValue": "Remove one"
-          },
-          {
-            "value": "clear",
-            "displayValue": "Clear all"
-          }
-        ],
-        "simpleValueType": true,
-        "defaultValue": "add",
-        "enablingConditions": [
-          {
-            "paramName": "pageviewPropertiesEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "SIMPLE_TABLE",
-        "name": "pageviewProperties",
+        "type": "GROUP",
+        "name": "grpPageviewProperties",
         "displayName": "",
-        "simpleTableColumns": [
+        "groupStyle": "NO_ZIPPY",
+        "subParams": [
           {
-            "defaultValue": "",
-            "displayName": "Key",
-            "name": "key",
-            "type": "TEXT",
-            "valueValidators": [
+            "type": "RADIO",
+            "name": "pageviewPropertiesAction",
+            "displayName": "Action",
+            "radioItems": [
               {
-                "type": "NON_EMPTY"
+                "value": "add",
+                "displayValue": "Add"
+              },
+              {
+                "value": "remove",
+                "displayValue": "Remove one"
+              },
+              {
+                "value": "clear",
+                "displayValue": "Clear all"
+              }
+            ],
+            "simpleValueType": true,
+            "defaultValue": "add"
+          },
+          {
+            "type": "SIMPLE_TABLE",
+            "name": "pageviewProperties",
+            "displayName": "",
+            "simpleTableColumns": [
+              {
+                "defaultValue": "",
+                "displayName": "Key",
+                "name": "key",
+                "type": "TEXT",
+                "valueValidators": [
+                  {
+                    "type": "NON_EMPTY"
+                  }
+                ]
+              },
+              {
+                "defaultValue": "",
+                "displayName": "Value",
+                "name": "value",
+                "type": "TEXT"
+              }
+            ],
+            "newRowButtonText": "Add property",
+            "enablingConditions": [
+              {
+                "paramName": "pageviewPropertiesAction",
+                "paramValue": "add",
+                "type": "EQUALS"
               }
             ]
           },
           {
-            "defaultValue": "",
-            "displayName": "Value",
-            "name": "value",
-            "type": "TEXT"
-          }
-        ],
-        "newRowButtonText": "Add property",
-        "enablingConditions": [
-          {
-            "paramName": "pageviewPropertiesEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "pageviewPropertiesAction",
-            "paramValue": "add",
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "pageviewPropertyName",
-        "displayName": "Property name",
-        "simpleValueType": true,
-        "valueValidators": [
-          {
-            "type": "NON_EMPTY"
+            "type": "TEXT",
+            "name": "pageviewPropertyName",
+            "displayName": "Property name",
+            "simpleValueType": true,
+            "valueValidators": [
+              {
+                "type": "NON_EMPTY"
+              }
+            ],
+            "enablingConditions": [
+              {
+                "paramName": "pageviewPropertiesAction",
+                "paramValue": "remove",
+                "type": "EQUALS"
+              }
+            ]
           }
         ],
         "enablingConditions": [
           {
             "paramName": "pageviewPropertiesEnabled",
             "paramValue": true,
-            "type": "EQUALS"
-          },
-          {
-            "paramName": "pageviewPropertiesAction",
-            "paramValue": "remove",
             "type": "EQUALS"
           }
         ]
@@ -2622,6 +2621,6 @@ setup: |-
 
 ___NOTES___
 
-Created on 2.12.2026, 22:44:42
+Created on 07.12.2026, 23:04:30
 
 
