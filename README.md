@@ -9,6 +9,10 @@ An **unofficial** Google Tag Manager tag template for [Heap](https://www.heap.io
 - **Actions** – identify, user / account / event / pageview properties, virtual pageviews and events via the
   [Heap JavaScript API](https://developers.heap.io/docs/api-reference)
 
+Companion for server-side GTM: [Heap (unofficial) – Server-side](https://github.com/mbaersch/heap-tag-server).
+Sends events in the same user and session as heap.js, identifies users or adds user and account properties
+from the server.
+
 This template is not affiliated with or supported by Heap.
 
 ![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/heap-tag) ![License](https://img.shields.io/github/license/mbaersch/heap-tag)
